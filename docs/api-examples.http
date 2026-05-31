@@ -1,0 +1,31 @@
+### Create negative delivery complaint
+POST http://localhost:8080/api/reviews
+Content-Type: application/json
+
+{
+  "customerName": "Олена",
+  "text": "Доставка була жахлива, посилка прийшла із затримкою",
+  "rating": 2
+}
+
+### Create positive product review
+POST http://localhost:8080/api/reviews
+Content-Type: application/json
+
+{
+  "customerName": "Андрій",
+  "text": "Чудово, товар якісний, рекомендую магазин",
+  "rating": 5
+}
+
+### Get all reviews
+GET http://localhost:8080/api/reviews
+
+### Get statistics
+GET http://localhost:8080/api/reviews/statistics
+
+### Filter negative reviews
+GET http://localhost:8080/api/reviews/sentiment/NEGATIVE
+
+### Filter delivery complaints
+GET http://localhost:8080/api/reviews/category/DELIVERY
