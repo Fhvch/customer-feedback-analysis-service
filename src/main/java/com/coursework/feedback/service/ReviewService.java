@@ -30,7 +30,7 @@ public class ReviewService {
 
     @Transactional
     public ReviewResponse create(CreateReviewRequest request) {
-        TextAnalysisResult result = textAnalysisService.analyze(request.text());
+        TextAnalysisResult result = textAnalysisService.analyze(request.text(), request.rating());
 
         Review review = new Review();
         review.setCustomerName(request.customerName());

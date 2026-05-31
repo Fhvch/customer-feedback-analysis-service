@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback Service</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="app-shell">
+    <section class="topbar">
+        <div>
+            <p class="eyebrow">Customer Feedback Service</p>
+            <h1>Аналіз відгуків клієнтів</h1>
+            <p class="subtitle">Мікросервіс збирає відгуки, визначає тональність тексту, категорію скарги та показує статистику.</p>
+        </div>
+        <div class="topbar-actions">
+            <a class="link-button" href="/swagger-ui.html">Swagger</a>
+            <a class="link-button" href="/h2-console">H2</a>
+        </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Статистика">
+        <article class="metric">
+            <span class="metric-label">Усього</span>
+            <strong id="totalReviews">0</strong>
+            <span class="metric-note">відгуків</span>
+        </article>
+        <article class="metric">
+            <span class="metric-label">Середня оцінка</span>
+            <strong id="averageRating">0.00</strong>
+            <span class="metric-note">з 5</span>
+        </article>
+        <article class="metric metric-positive">
+            <span class="metric-label">Позитивні</span>
+            <strong id="positiveCount">0</strong>
+            <span class="metric-note" id="positivePercent">0%</span>
+        </article>
+        <article class="metric metric-neutral">
+            <span class="metric-label">Нейтральні</span>
+            <strong id="neutralCount">0</strong>
+            <span class="metric-note" id="neutralPercent">0%</span>
+        </article>
+        <article class="metric metric-negative">
+            <span class="metric-label">Негативні</span>
+            <strong id="negativeCount">0</strong>
+            <span class="metric-note" id="negativePercent">0%</span>
+        </article>
+    </section>
+
+    <section class="insights-panel">
+        <div class="insight-header">
+            <h2>Категорії звернень</h2>
+            <span id="dominantCategory" class="insight-note">Немає даних</span>
+        </div>
+        <div id="categoryBars" class="category-bars"></div>
+    </section>
+
+    <section class="workspace">
+        <form id="reviewForm" class="panel review-form">
+            <div class="panel-heading">
+                <h2>Новий відгук</h2>
+            </div>
+
+            <label>
+                Ім'я клієнта
+                <input id="customerName" name="customerName" maxlength="120" placeholder="Наприклад, Олена">
+            </label>
+
+            <label>
+                Текст відгуку
+                <textarea id="reviewText" name="text" minlength="3" maxlength="4000" required
+                          placeholder="Наприклад, товар чудовий, але доставка затрималась на два дні"></textarea>
+            </label>
+
+            <label>
+                Оцінка
+                <select id="rating" name="rating">
+                    <option value="">Без оцінки</option>
+                    <option value="5">5 - відмінно</option>
+                    <option value="4">4 - добре</option>
+                    <option value="3">3 - нормально</option>
+                    <option value="2">2 - погано</option>
+                    <option value="1">1 - жахливо</option>
+                </select>
+            </label>
+
+            <button class="primary-button" type="submit">Додати та проаналізувати</button>
+            <p id="formMessage" class="form-message" role="status"></p>
+        </form>
+
+        <section class="panel reviews-panel">
+            <div class="panel-heading reviews-heading">
+                <div>
+                    <h2>Відгуки</h2>
+                    <p id="activeFilterText" class="section-caption">Показано всі записи</p>
+                </div>
+                <div class="filters" aria-label="Фільтри">
+                    <select id="sentimentFilter" aria-label="Фільтр за тональністю">
+                        <option value="">Усі тональності</option>
+                        <option value="POSITIVE">Позитивні</option>
+                        <option value="NEUTRAL">Нейтральні</option>
+                        <option value="NEGATIVE">Негативні</option>
+                    </select>
+                    <select id="categoryFilter" aria-label="Фільтр за категорією">
+                        <option value="">Усі категорії</option>
+                        <option value="DELIVERY">Доставка</option>
+                        <option value="PRODUCT_QUALITY">Якість товару</option>
+                        <option value="CUSTOMER_SERVICE">Обслуговування</option>
+                        <option value="PAYMENT">Оплата</option>
+                        <option value="RETURN_OR_REFUND">Повернення</option>
+                        <option value="TECHNICAL_ISSUE">Технічна проблема</option>
+                        <option value="OTHER">Інше</option>
+                    </select>
+                    <button id="refreshButton" class="secondary-button" type="button">Оновити</button>
+                </div>
+            </div>
+
+            <div id="reviewsList" class="reviews-list"></div>
+        </section>
+    </section>
+</main>
+
+<template id="reviewTemplate">
+    <article class="review-card">
+        <div class="review-card-header">
+            <div>
+                <h3 class="review-customer"></h3>
+                <time class="review-date"></time>
+            </div>
+            <div class="badges">
+                <span class="badge sentiment-badge"></span>
+                <span class="badge category-badge"></span>
+            </div>
+        </div>
+        <p class="review-text"></p>
+        <div class="review-footer">
+            <div class="review-meta">
+                <span class="review-rating"></span>
+                <span class="review-confidence"></span>
+            </div>
+            <button class="delete-button" type="button">Видалити</button>
+        </div>
+    </article>
+</template>
+
+<script src="/app.js"></script>
+</body>
+</html>
